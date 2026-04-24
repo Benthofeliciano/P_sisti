@@ -1,0 +1,101 @@
+/* Styles spécifiques SISTI */
+
+/* Couleurs principales */
+:root {
+    --sisti-primary: #1a5f7a;
+    --sisti-secondary: #2c7873;
+    --sisti-accent: #ff7e5f;
+    --sisti-light: #f8f9fa;
+    --sisti-dark: #343a40;
+}
+
+/* Boutons SISTI */
+.btn-sisti-primary {
+    background-color: var(--sisti-primary);
+    border-color: var(--sisti-primary);
+    color: white;
+}
+
+.btn-sisti-primary:hover {
+    background-color: var(--sisti-secondary);
+    border-color: var(--sisti-secondary);
+}
+
+/* Header */
+.top-bar {
+    background: linear-gradient(135deg, var(--sisti-primary), var(--sisti-secondary));
+}
+
+/* Cartes de services */
+.service-item {
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Formulaire */
+.form-control:focus {
+    border-color: var(--sisti-primary);
+    box-shadow: 0 0 0 0.2rem rgba(26, 95, 122, 0.25);
+}
+
+/* Badges */
+.badge-sisti {
+    background-color: var(--sisti-accent);
+    color: white;
+}
+
+/* Animation du logo */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.logo h1 {
+    animation: pulse 2s infinite;
+    color: var(--sisti-primary);
+}
+
+/* Section actualités */
+.blog-item {
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.blog-item:hover {
+    border-color: var(--sisti-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .top-bar-text h3 {
+        font-size: 14px;
+    }
+
+    .top-bar-text p {
+        font-size: 12px;
+    }
+}
+.footer {
+    background: #052659;
+    color: #C1E8FF;
+    position: relative;
+    padding-top: 120px;
+}
+
+.footer a {
+    color: #ffffff;
+}
+
+.footer a:hover {
+    color: #70A0CA;
+}
+

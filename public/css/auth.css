@@ -1,0 +1,612 @@
+/* =====================================
+   AUTHENTIFICATION SISTI - DESIGN MODERNE
+   ===================================== */
+
+:root {
+    --sisti-blue: #061862;
+    --sisti-green: #36C604;
+    --sisti-gradient: linear-gradient(90deg, #061862, #82b272);
+    --sisti-gradient-hover: linear-gradient(90deg, #36C604, #061862);
+    --white: #ffffff;
+    --light-gray: #f8f9fa;
+    --text-dark: #2d3748;
+    --text-light: #718096;
+}
+
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.auth-body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: var(--sisti-gradient);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Effet de particules en arrière-plan */
+body.auth-body::before {
+    content: '';
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+    animation: rotate 60s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* =====================================
+   WRAPPER PRINCIPAL
+   ===================================== */
+
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* =====================================
+   CARD PRINCIPALE - DESIGN MODERNE
+   ===================================== */
+
+.auth-card {
+    width: 100%;
+    max-width: 1200px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow:
+        0 50px 100px rgba(6, 24, 98, 0.3),
+        0 10px 30px rgba(54, 198, 4, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    animation: cardAppear 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =====================================
+   PARTIE GAUCHE - WELCOME SECTION
+   ===================================== */
+
+.auth-left {
+    flex: 1 1 45%;
+    background: var(--sisti-gradient);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    overflow: hidden;
+}
+
+/* Effets de vague animés */
+.wave {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    animation: waveFloat 8s ease-in-out infinite;
+}
+
+.wave-1 {
+    width: 400px;
+    height: 400px;
+    bottom: -150px;
+    left: -150px;
+    animation-delay: 0s;
+}
+
+.wave-2 {
+    width: 300px;
+    height: 300px;
+    top: -100px;
+    right: -100px;
+    animation-delay: 1s;
+}
+
+.wave-3 {
+    width: 200px;
+    height: 200px;
+    bottom: 50px;
+    right: 50px;
+    animation-delay: 2s;
+}
+
+@keyframes waveFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-20px) scale(1.05);
+    }
+}
+
+/* Contenu de la partie gauche */
+.auth-left-content {
+    position: relative;
+    z-index: 3;
+    color: white;
+    text-align: center;
+    max-width: 400px;
+    animation: contentSlide 1s ease;
+}
+
+@keyframes contentSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.auth-left-content h1 {
+    font-size: 52px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    letter-spacing: 2px;
+}
+
+.auth-left-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    opacity: 0.95;
+    margin-bottom: 30px;
+}
+
+/* Logo ou icône décoratif */
+.auth-logo {
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 30px;
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255,255,255,0.3);
+    animation: logoPulse 3s ease-in-out infinite;
+}
+
+.auth-logo span {
+    font-size: 48px;
+    font-weight: 900;
+    color: white;
+}
+
+@keyframes logoPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 20px 40px rgba(255,255,255,0.3);
+    }
+}
+
+/* =====================================
+   PARTIE DROITE - FORMULAIRE
+   ===================================== */
+
+.auth-right {
+    flex: 1 1 55%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 50px;
+    background: white;
+    position: relative;
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 450px;
+    animation: formSlide 1s ease 0.2s both;
+}
+
+@keyframes formSlide {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =====================================
+   STYLE DES CARTES DE FORMULAIRE
+   ===================================== */
+
+.auth-form .card {
+    border: none;
+    background: transparent;
+}
+
+.auth-form .card-header {
+    background: transparent;
+    border: none;
+    padding: 0 0 30px 0;
+    text-align: center;
+}
+
+.auth-form .card-header h3 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--sisti-blue);
+    margin: 0;
+    position: relative;
+    display: inline-block;
+}
+
+.auth-form .card-header h3::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: var(--sisti-gradient);
+    border-radius: 3px;
+    animation: lineExpand 0.8s ease 0.5s both;
+}
+
+@keyframes lineExpand {
+    from { width: 0; }
+    to { width: 50px; }
+}
+
+/* =====================================
+   STYLE DES INPUTS
+   ===================================== */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    background: var(--light-gray);
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--sisti-green);
+    background: white;
+    box-shadow: 0 10px 20px rgba(54, 198, 4, 0.1);
+    transform: translateY(-2px);
+}
+
+.form-control.is-invalid {
+    border-color: #dc3545;
+    background-image: none;
+}
+
+/* Style spécifique pour les inputs avec icônes */
+.input-icon {
+    position: relative;
+}
+
+.input-icon i {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sisti-blue);
+    font-size: 18px;
+}
+
+.input-icon .form-control {
+    padding-left: 50px;
+}
+
+/* =====================================
+   CHECKBOX PERSONNALISÉE
+   ===================================== */
+
+.form-check {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    cursor: pointer;
+}
+
+.form-check-input {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+    accent-color: var(--sisti-green);
+}
+
+.form-check-label {
+    color: var(--text-light);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.form-check-label a {
+    color: var(--sisti-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.form-check-label a:hover {
+    color: var(--sisti-green);
+}
+
+/* =====================================
+   BOUTONS
+   ===================================== */
+
+.btn {
+    display: inline-block;
+    padding: 16px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary {
+    background: var(--sisti-gradient);
+    color: white;
+    box-shadow: 0 10px 20px rgba(6, 24, 98, 0.3);
+}
+
+.btn-primary:hover {
+    background: var(--sisti-gradient-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(54, 198, 4, 0.4);
+}
+
+.btn-outline-primary {
+    background: transparent;
+    color: var(--sisti-blue);
+    border: 2px solid var(--sisti-blue);
+    box-shadow: none;
+}
+
+.btn-outline-primary:hover {
+    background: var(--sisti-gradient);
+    color: white;
+    border-color: transparent;
+}
+
+/* Boutons avec icônes */
+.btn i {
+    margin-right: 8px;
+    transition: transform 0.3s;
+}
+
+.btn:hover i {
+    transform: translateX(-3px);
+}
+
+/* =====================================
+   ALERTES
+   ===================================== */
+
+.alert {
+    padding: 15px 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border: none;
+    position: relative;
+    animation: alertSlide 0.5s ease;
+}
+
+@keyframes alertSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    color: #155724;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    color: #721c24;
+}
+
+/* =====================================
+   LIENS
+   ===================================== */
+
+.text-center {
+    text-align: center;
+}
+
+.mt-4 {
+    margin-top: 30px;
+}
+
+.mb-2 {
+    margin-bottom: 10px;
+}
+
+.text-center p {
+    color: var(--text-light);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+   ===================================== */
+
+@media (max-width: 992px) {
+    .auth-card {
+        flex-direction: column;
+        max-width: 500px;
+    }
+
+    .auth-left {
+        padding: 50px 30px;
+    }
+
+    .auth-left-content h1 {
+        font-size: 42px;
+    }
+
+    .auth-right {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 576px) {
+    .auth-wrapper {
+        padding: 10px;
+    }
+
+    .auth-card {
+        border-radius: 25px;
+    }
+
+    .auth-left-content h1 {
+        font-size: 32px;
+    }
+
+    .auth-left-content p {
+        font-size: 16px;
+    }
+
+    .auth-right {
+        padding: 30px 20px;
+    }
+
+    .btn {
+        padding: 14px 20px;
+    }
+}
+
+/* =====================================
+   ANIMATIONS ADDITIONNELLES
+   ===================================== */
+
+/* Animation de chargement */
+@keyframes loading {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.btn.loading {
+    background: linear-gradient(90deg, #061862, #36C604, #061862);
+    background-size: 200% 100%;
+    animation: loading 2s ease infinite;
+    pointer-events: none;
+}
+
+/* Effet de brillance */
+.shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.shine::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,0.2),
+        transparent
+    );
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
